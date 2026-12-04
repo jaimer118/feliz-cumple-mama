@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz Cumpleaños, Mamá!</title>
+  <!-- Fuentes elegantes de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Librería ligera para el confeti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #f4ece6 100%);
+      --card-bg: #ffffff;
+      --gold: #c59b27;
+      --gold-light: #f3e5ab;
+      --gold-dark: #9e7814;
+      --text-main: #2c2523;
+      --text-muted: #6e625f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      perspective: 1000px;
+    }
+
+    /* PANTALLA INICIAL (SOBRE CERRADO) */
+    .cover-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(44, 37, 35, 0.08);
+      border: 1px solid rgba(197, 155, 39, 0.2);
+      transition: all 0.5s ease;
+    }
+
+    .gift-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 32px;
+    }
+
+    .btn-open {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(197, 155, 39, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      width: 100%;
+    }
+
+    .btn-open:active {
+      transform: scale(0.97);
+    }
+
+    /* PANTALLA DEL REGALO (OCULTA AL INICIO) */
+    .gift-reveal {
+      display: none;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 45px rgba(44, 37, 35, 0.1);
+      border: 1px solid rgba(197, 155, 39, 0.25);
+      animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fdf8e8;
+      color: var(--gold-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(197, 155, 39, 0.3);
+      margin-bottom: 16px;
+    }
+
+    .gift-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .message-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    /* TICKET DORADO */
+    .golden-ticket {
+      background: linear-gradient(135deg, #fffdf7 0%, #fbf3db 100%);
+      border: 2px dashed var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .ticket-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+    }
+
+    .ticket-desc {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* AVISO DE ENVÍO CON HUMOR */
+    .shipping-status {
+      background: #f8f6f5;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .status-icon {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .status-info h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .status-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .signature {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--text-main);
+      padding-top: 8px;
+      border-top: 1px solid #f0ebe8;
+    }
+
+    .btn-confetti-again {
+      background: transparent;
+      border: 1px solid #e2d9d5;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      padding: 8px 16px;
+      border-radius: 20px;
+      margin: 16px auto 0;
+      display: block;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 1. PORTADA ANTES DE ABRIR -->
+    <div class="cover-card" id="cover">
+      <div class="gift-icon">🎁</div>
+      <!-- EDITAR AQUÍ: Título inicial -->
+      <h1>¡Feliz Cumpleaños, Mamá!</h1>
+      <p class="subtitle">
+        Tenemos una sorpresa preparada para ti. Pulsa el botón de abajo para descubrir tu regalo.
+      </p>
+      <button class="btn-open" onclick="openGift()">Abrir mi regalo ✨</button>
+    </div>
+
+    <!-- 2. CONTENIDO DEL REGALO -->
+    <div class="gift-reveal" id="reveal">
+      <span class="badge">Vale Regalo Exclusivo</span>
+      
+      <!-- EDITAR AQUÍ: Título del regalo -->
+      <h2 class="gift-title">Diseña tu propia joya única</h2>
+      
+      <!-- EDITAR AQUÍ: Dedicatoria personal -->
+      <p class="message-text">
+        Queríamos regalarte algo tan especial y único como tú, así que en lugar de elegir nosotros... ¡la vas a diseñar tú misma exactamente como quieras!
+      </p>
+
+      <!-- TARJETA DEL VALE -->
+      <div class="golden-ticket">
+        <div class="ticket-header">
+          <span>💎</span>
+          <span>Experiencia de Joyería a Medida</span>
+        </div>
+        <!-- EDITAR AQUÍ: Detalles de en qué consiste (anillo, colgante, marca, etc.) -->
+        <p class="ticket-desc">
+          Incluye el kit/código oficial para personalizar cada detalle de tu pieza (material, forma y acabados) y recibirla lista para estrenar.
+        </p>
+      </div>
+
+      <!-- AVISO DEL PAQUETE EN CAMINO -->
+      <div class="shipping-status">
+        <div class="status-icon">🚚</div>
+        <div class="status-info">
+          <h3>Estado del paquete: ¡En camino!</h3>
+          <!-- EDITAR AQUÍ: Mensaje sobre el retraso -->
+          <p>
+            Los maestros joyeros van con un poquito de retraso y el sobre físico con tu código llegará en unos días. ¡En cuanto aterrice en el buzón es todo tuyo!
+          </p>
+        </div>
+      </div>
+
+      <!-- EDITAR AQUÍ: Vuestra firma -->
+      <div class="signature">
+        Con todo nuestro cariño, tus hijos ❤️
+      </div>
+
+      <button class="btn-confetti-again" onclick="launchConfetti()">🎉 ¡Más confeti!</button>
+    </div>
+  </div>
+
+  <script>
+    function launchConfetti() {
+      confetti({
+        particleCount: 80,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#c59b27', '#f3e5ab', '#e8a598', '#ffffff']
+      });
+    }
+
+    function openGift() {
+      document.getElementById('cover').style.display = 'none';
+      document.getElementById('reveal').style.display = 'block';
+      launchConfetti();
+      // Segundo disparo de confeti un instante después
+      setTimeout(() => {
+        confetti({
+          particleCount: 50,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 },
+          colors: ['#c59b27', '#f3e5ab', '#e8a598']
+        });
+        confetti({
+          particleCount: 50,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 },
+          colors: ['#c59b27', '#f3e5ab', '#e8a598']
+        });
+      }, 250);
+    }
+  </script>
+
+</body>
+</html>
