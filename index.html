@@ -4,11 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>¡Feliz Cumpleaños, Mamá!</title>
-  <!-- Fuentes elegantes de Google Fonts -->
+
+  <!-- EDITAR AQUÍ: Previsualización al compartir por WhatsApp (cambia TU-USUARIO y TU-REPO) -->
+  <meta property="og:title" content="Tienes una sorpresa de cumpleaños 🎁" />
+  <meta property="og:description" content="Pulsa aquí para abrir tu regalo..." />
+  <meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPO/foto.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Fuentes elegantes + caligráfica para la Polaroid -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- Librería ligera para el confeti -->
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Librería para el confeti -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 
   <style>
@@ -36,17 +44,36 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px 16px;
       overflow-x: hidden;
     }
 
     .container {
       width: 100%;
       max-width: 460px;
-      perspective: 1000px;
     }
 
-    /* PANTALLA INICIAL (SOBRE CERRADO) */
+    /* BOTÓN FLOTANTE DE MÚSICA */
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(197, 155, 39, 0.35);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      display: none; /* Aparece al abrir el regalo */
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 1. PANTALLA INICIAL (SOBRE CERRADO) */
     .cover-card {
       background: var(--card-bg);
       border-radius: 24px;
@@ -54,7 +81,6 @@
       text-align: center;
       box-shadow: 0 20px 40px rgba(44, 37, 35, 0.08);
       border: 1px solid rgba(197, 155, 39, 0.2);
-      transition: all 0.5s ease;
     }
 
     .gift-icon {
@@ -74,7 +100,6 @@
       font-size: 2rem;
       line-height: 1.2;
       margin-bottom: 12px;
-      color: var(--text-main);
     }
 
     .subtitle {
@@ -94,7 +119,7 @@
       border-radius: 50px;
       cursor: pointer;
       box-shadow: 0 10px 20px rgba(197, 155, 39, 0.3);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease;
       width: 100%;
     }
 
@@ -102,19 +127,19 @@
       transform: scale(0.97);
     }
 
-    /* PANTALLA DEL REGALO (OCULTA AL INICIO) */
+    /* 2. PANTALLA DEL REGALO */
     .gift-reveal {
       display: none;
       background: var(--card-bg);
       border-radius: 24px;
-      padding: 32px 24px;
+      padding: 32px 22px;
       box-shadow: 0 20px 45px rgba(44, 37, 35, 0.1);
       border: 1px solid rgba(197, 155, 39, 0.25);
       animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+      0% { opacity: 0; transform: scale(0.92) translateY(20px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
@@ -129,37 +154,86 @@
       padding: 6px 14px;
       border-radius: 20px;
       border: 1px solid rgba(197, 155, 39, 0.3);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .gift-title {
       font-family: 'Playfair Display', serif;
       font-size: 1.75rem;
       line-height: 1.25;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .message-text {
       color: var(--text-muted);
       font-size: 0.95rem;
       line-height: 1.6;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    /* TICKET DORADO */
+    /* FOTO POLAROID */
+    .polaroid {
+      background: #fff;
+      padding: 12px 12px 18px 12px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      border: 1px solid #eee6e2;
+      transform: rotate(-1.5deg);
+      margin: 0 auto 26px auto;
+      max-width: 310px;
+      text-align: center;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+      object-fit: cover;
+      max-height: 280px;
+    }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      color: var(--text-main);
+      margin-top: 10px;
+    }
+
+    /* RASCA Y GANA + TICKET DORADO */
+    .scratch-instruction {
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+    }
+
+    .scratch-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(197, 155, 39, 0.15);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
     .golden-ticket {
       background: linear-gradient(135deg, #fffdf7 0%, #fbf3db 100%);
       border: 2px dashed var(--gold);
       border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 24px;
-      position: relative;
+      padding: 22px 18px;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .ticket-header {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-family: 'Playfair Display', serif;
       font-weight: 700;
       font-size: 1.15rem;
@@ -173,15 +247,26 @@
       line-height: 1.5;
     }
 
-    /* AVISO DE ENVÍO CON HUMOR */
+    #scratchCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none; /* Evita que la pantalla haga scroll al rascar en el móvil */
+      transition: opacity 0.6s ease;
+    }
+
+    /* AVISO DE ENVÍO */
     .shipping-status {
       background: #f8f6f5;
       border-radius: 14px;
       padding: 16px;
       display: flex;
-      gap: 14px;
+      gap: 12px;
       align-items: flex-start;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .status-icon {
@@ -193,7 +278,6 @@
       font-size: 0.9rem;
       font-weight: 600;
       margin-bottom: 4px;
-      color: var(--text-main);
     }
 
     .status-info p {
@@ -206,9 +290,8 @@
       text-align: center;
       font-family: 'Playfair Display', serif;
       font-style: italic;
-      font-size: 1.1rem;
-      color: var(--text-main);
-      padding-top: 8px;
+      font-size: 1.15rem;
+      padding-top: 10px;
       border-top: 1px solid #f0ebe8;
     }
 
@@ -219,7 +302,7 @@
       font-size: 0.8rem;
       padding: 8px 16px;
       border-radius: 20px;
-      margin: 16px auto 0;
+      margin: 14px auto 0;
       display: block;
       cursor: pointer;
     }
@@ -227,55 +310,74 @@
 </head>
 <body>
 
+  <!-- ARCHIVO DE MÚSICA (Sube tu archivo cumple-parchis.mp3 al repositorio) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="cumple-parchis.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" id="musicToggle" onclick="toggleMusic()">
+    🔊 Pausar música
+  </button>
+
   <div class="container">
-    <!-- 1. PORTADA ANTES DE ABRIR -->
+    <!-- 1. PORTADA -->
     <div class="cover-card" id="cover">
       <div class="gift-icon">🎁</div>
-      <!-- EDITAR AQUÍ: Título inicial -->
+      <!-- EDITAR AQUÍ -->
       <h1>¡Feliz Cumpleaños, Mamá!</h1>
       <p class="subtitle">
-        Tenemos una sorpresa preparada para ti. Pulsa el botón de abajo para descubrir tu regalo.
+        Sube un poquito el volumen del móvil y pulsa el botón para descubrir tu sorpresa.
       </p>
       <button class="btn-open" onclick="openGift()">Abrir mi regalo ✨</button>
     </div>
 
     <!-- 2. CONTENIDO DEL REGALO -->
     <div class="gift-reveal" id="reveal">
-      <span class="badge">Vale Regalo Exclusivo</span>
+      <span class="badge">Sorpresa de Cumpleaños</span>
       
-      <!-- EDITAR AQUÍ: Título del regalo -->
-      <h2 class="gift-title">Diseña tu propia joya única</h2>
+      <!-- EDITAR AQUÍ -->
+      <h2 class="gift-title">¡Por muchos años más juntos!</h2>
       
-      <!-- EDITAR AQUÍ: Dedicatoria personal -->
       <p class="message-text">
-        Queríamos regalarte algo tan especial y único como tú, así que en lugar de elegir nosotros... ¡la vas a diseñar tú misma exactamente como quieras!
+        Queríamos regalarte algo tan especial y único como tú. ¡Rasca la tarjeta dorada de abajo con el dedo para ver qué es!
       </p>
 
-      <!-- TARJETA DEL VALE -->
-      <div class="golden-ticket">
-        <div class="ticket-header">
-          <span>💎</span>
-          <span>Experiencia de Joyería a Medida</span>
-        </div>
-        <!-- EDITAR AQUÍ: Detalles de en qué consiste (anillo, colgante, marca, etc.) -->
-        <p class="ticket-desc">
-          Incluye el kit/código oficial para personalizar cada detalle de tu pieza (material, forma y acabados) y recibirla lista para estrenar.
-        </p>
+      <!-- FOTO POLAROID (Sube tu foto como foto.jpg al repositorio) -->
+      <div class="polaroid">
+        <img src="foto.jpg" alt="Foto de cumpleaños">
+        <!-- EDITAR AQUÍ: Pie de foto -->
+        <div class="polaroid-caption">¡Te queremos muchísimo! ❤️</div>
       </div>
 
-      <!-- AVISO DEL PAQUETE EN CAMINO -->
+      <!-- RASCA Y GANA -->
+      <div class="scratch-instruction" id="scratchHint">👇 Rasca aquí con el dedo 👇</div>
+      <div class="scratch-wrapper" id="scratchWrapper">
+        <div class="golden-ticket">
+          <div class="ticket-header">
+            <span>💎</span>
+            <!-- EDITAR AQUÍ -->
+            <span>Diseña tu propia joya</span>
+          </div>
+          <p class="ticket-desc">
+            Válido por una experiencia completa de joyería a medida: tú eliges el diseño, el material y cada acabado para crear una pieza única.
+          </p>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+
+      <!-- AVISO DEL RETRASO -->
       <div class="shipping-status">
         <div class="status-icon">🚚</div>
         <div class="status-info">
           <h3>Estado del paquete: ¡En camino!</h3>
-          <!-- EDITAR AQUÍ: Mensaje sobre el retraso -->
+          <!-- EDITAR AQUÍ -->
           <p>
-            Los maestros joyeros van con un poquito de retraso y el sobre físico con tu código llegará en unos días. ¡En cuanto aterrice en el buzón es todo tuyo!
+            Los maestros joyeros van con un pelín de retraso y el paquete físico con tu código llegará en unos días. ¡En cuanto aterrice en casa es todo tuyo!
           </p>
         </div>
       </div>
 
-      <!-- EDITAR AQUÍ: Vuestra firma -->
+      <!-- EDITAR AQUÍ -->
       <div class="signature">
         Con todo nuestro cariño, tus hijos ❤️
       </div>
@@ -285,9 +387,14 @@
   </div>
 
   <script>
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicToggle');
+    let isPlaying = false;
+    let ticketRevealed = false;
+
     function launchConfetti() {
       confetti({
-        particleCount: 80,
+        particleCount: 85,
         spread: 70,
         origin: { y: 0.6 },
         colors: ['#c59b27', '#f3e5ab', '#e8a598', '#ffffff']
@@ -297,24 +404,109 @@
     function openGift() {
       document.getElementById('cover').style.display = 'none';
       document.getElementById('reveal').style.display = 'block';
+      musicBtn.style.display = 'flex';
+
+      // Reproducir música de Parchís
+      music.volume = 0.7;
+      music.play().then(() => {
+        isPlaying = true;
+        musicBtn.innerHTML = '🔊 Pausar música';
+      }).catch(() => {
+        // Por si el móvil bloquea el autoplay
+        isPlaying = false;
+        musicBtn.innerHTML = '🔇 Poner música';
+      });
+
       launchConfetti();
-      // Segundo disparo de confeti un instante después
-      setTimeout(() => {
-        confetti({
-          particleCount: 50,
-          angle: 60,
-          spread: 55,
-          origin: { x: 0 },
-          colors: ['#c59b27', '#f3e5ab', '#e8a598']
-        });
-        confetti({
-          particleCount: 50,
-          angle: 120,
-          spread: 55,
-          origin: { x: 1 },
-          colors: ['#c59b27', '#f3e5ab', '#e8a598']
-        });
-      }, 250);
+      initScratchCard();
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        musicBtn.innerHTML = '🔇 Poner música';
+        isPlaying = false;
+      } else {
+        music.play();
+        musicBtn.innerHTML = '🔊 Pausar música';
+        isPlaying = true;
+      }
+    }
+
+    function initScratchCard() {
+      const wrapper = document.getElementById('scratchWrapper');
+      const canvas = document.getElementById('scratchCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // Ajustar tamaño del canvas al contenedor
+      const width = wrapper.offsetWidth;
+      const height = wrapper.offsetHeight;
+      canvas.width = width;
+      canvas.height = height;
+
+      // Pintar capa dorada metálica
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      grad.addColorStop(0, '#d4af37');
+      grad.addColorStop(0.5, '#f3e5ab');
+      grad.addColorStop(1, '#b8860b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Texto encima de la capa a rascar
+      ctx.fillStyle = '#5c4305';
+      ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('✨ RASCA AQUÍ PARA VER TU REGALO ✨', width / 2, height / 2);
+
+      let isDrawing = false;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function scratch(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+        ctx.fill();
+        checkScratchPercentage();
+      }
+
+      function checkScratchPercentage() {
+        if (ticketRevealed) return;
+        const imageData = ctx.getImageData(0, 0, width, height).data;
+        let transparentPixels = 0;
+        // Revisamos 1 de cada 16 píxeles para que vaya fluido en el móvil
+        for (let i = 3; i < imageData.length; i += 64) {
+          if (imageData[i] === 0) transparentPixels++;
+        }
+        const totalSampled = imageData.length / 64;
+        if (transparentPixels / totalSampled > 0.45) {
+          ticketRevealed = true;
+          canvas.style.opacity = '0';
+          setTimeout(() => canvas.style.display = 'none', 600);
+          document.getElementById('scratchHint').innerText = '🎉 ¡Regalo descubierto!';
+          launchConfetti();
+        }
+      }
+
+      canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+      canvas.addEventListener('mousemove', scratch);
+      window.addEventListener('mouseup', () => { isDrawing = false; });
+
+      canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
+      canvas.addEventListener('touchmove', scratch, { passive: false });
+      window.addEventListener('touchend', () => { isDrawing = false; });
     }
   </script>
 
