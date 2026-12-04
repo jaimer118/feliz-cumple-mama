@@ -5,18 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>¡Feliz Cumpleaños, Mamá!</title>
 
-  <!-- EDITAR AQUÍ: Previsualización al compartir por WhatsApp (cambia TU-USUARIO y TU-REPO) -->
+  <!-- EDITAR AQUÍ: Cambia TU-USUARIO y TU-REPO por los tuyos -->
   <meta property="og:title" content="Tienes una sorpresa de cumpleaños 🎁" />
   <meta property="og:description" content="Pulsa aquí para abrir tu regalo..." />
   <meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPO/foto.jpeg" />
   <meta property="og:type" content="website" />
 
-  <!-- Fuentes elegantes + caligráfica para la Polaroid -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   
-  <!-- Librería para el confeti -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 
   <style>
@@ -53,7 +51,6 @@
       max-width: 460px;
     }
 
-    /* BOTÓN FLOTANTE DE MÚSICA */
     .music-btn {
       position: fixed;
       top: 16px;
@@ -68,12 +65,11 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      display: none; /* Aparece al abrir el regalo */
+      display: none;
       align-items: center;
       gap: 6px;
     }
 
-    /* 1. PANTALLA INICIAL (SOBRE CERRADO) */
     .cover-card {
       background: var(--card-bg);
       border-radius: 24px;
@@ -127,7 +123,6 @@
       transform: scale(0.97);
     }
 
-    /* 2. PANTALLA DEL REGALO */
     .gift-reveal {
       display: none;
       background: var(--card-bg);
@@ -171,8 +166,16 @@
       margin-bottom: 22px;
     }
 
-    /* FOTO POLAROID */
+    /* ANIMACIÓN DE DESTELLO / REFLEJO DE LUZ */
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      35%, 100% { transform: translateX(240%) skewX(-22deg); }
+    }
+
+    /* FOTO POLAROID CON DESTELLO SUTIL */
     .polaroid {
+      position: relative;
+      overflow: hidden;
       background: #fff;
       padding: 12px 12px 18px 12px;
       border-radius: 8px;
@@ -182,6 +185,23 @@
       margin: 0 auto 26px auto;
       max-width: 310px;
       text-align: center;
+    }
+
+    .polaroid::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.45) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+      animation: shimmerSweep 5.5s infinite ease-in-out;
     }
 
     .polaroid img {
@@ -200,7 +220,6 @@
       margin-top: 10px;
     }
 
-    /* RASCA Y GANA + TICKET DORADO */
     .scratch-instruction {
       text-align: center;
       font-size: 0.85rem;
@@ -219,7 +238,10 @@
       -webkit-user-select: none;
     }
 
+    /* TICKET DORADO CON BRILLO METÁLICO */
     .golden-ticket {
+      position: relative;
+      overflow: hidden;
       background: linear-gradient(135deg, #fffdf7 0%, #fbf3db 100%);
       border: 2px dashed var(--gold);
       border-radius: 16px;
@@ -228,6 +250,23 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+    }
+
+    .golden-ticket::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 248, 214, 0.85) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+      animation: shimmerSweep 3.8s infinite ease-in-out;
     }
 
     .ticket-header {
@@ -254,11 +293,10 @@
       width: 100%;
       height: 100%;
       cursor: grab;
-      touch-action: none; /* Evita que la pantalla haga scroll al rascar en el móvil */
+      touch-action: none;
       transition: opacity 0.6s ease;
     }
 
-    /* AVISO DE ENVÍO */
     .shipping-status {
       background: #f8f6f5;
       border-radius: 14px;
@@ -310,7 +348,6 @@
 </head>
 <body>
 
-  <!-- ARCHIVO DE MÚSICA (Sube tu archivo cumple-parchis.mp3 al repositorio) -->
   <audio id="bgMusic" loop preload="auto">
     <source src="cumple-parchis.mp3" type="audio/mpeg">
   </audio>
@@ -342,10 +379,10 @@
         Queríamos regalarte algo tan especial y único como tú. ¡Rasca la tarjeta dorada de abajo con el dedo para ver qué es!
       </p>
 
-      <!-- FOTO POLAROID (Sube tu foto como foto.jpg al repositorio) -->
+      <!-- FOTO POLAROID ÚNICA -->
       <div class="polaroid">
         <img src="foto.jpeg" alt="Foto de cumpleaños">
-        <!-- EDITAR AQUÍ: Pie de foto -->
+        <!-- EDITAR AQUÍ -->
         <div class="polaroid-caption">¡Te queremos muchísimo! ❤️</div>
       </div>
 
@@ -406,13 +443,11 @@
       document.getElementById('reveal').style.display = 'block';
       musicBtn.style.display = 'flex';
 
-      // Reproducir música de Parchís
       music.volume = 0.7;
       music.play().then(() => {
         isPlaying = true;
         musicBtn.innerHTML = '🔊 Pausar música';
       }).catch(() => {
-        // Por si el móvil bloquea el autoplay
         isPlaying = false;
         musicBtn.innerHTML = '🔇 Poner música';
       });
@@ -438,13 +473,11 @@
       const canvas = document.getElementById('scratchCanvas');
       const ctx = canvas.getContext('2d');
 
-      // Ajustar tamaño del canvas al contenedor
       const width = wrapper.offsetWidth;
       const height = wrapper.offsetHeight;
       canvas.width = width;
       canvas.height = height;
 
-      // Pintar capa dorada metálica
       const grad = ctx.createLinearGradient(0, 0, width, height);
       grad.addColorStop(0, '#d4af37');
       grad.addColorStop(0.5, '#f3e5ab');
@@ -452,7 +485,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);
 
-      // Texto encima de la capa a rascar
       ctx.fillStyle = '#5c4305';
       ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
@@ -474,6 +506,12 @@
       function scratch(e) {
         if (!isDrawing) return;
         e.preventDefault();
+
+        // Micro-vibración háptica al rascar (en móviles compatibles)
+        if (navigator.vibrate) {
+          navigator.vibrate(12);
+        }
+
         const pos = getPos(e);
         ctx.globalCompositeOperation = 'destination-out';
         ctx.beginPath();
@@ -486,13 +524,15 @@
         if (ticketRevealed) return;
         const imageData = ctx.getImageData(0, 0, width, height).data;
         let transparentPixels = 0;
-        // Revisamos 1 de cada 16 píxeles para que vaya fluido en el móvil
         for (let i = 3; i < imageData.length; i += 64) {
           if (imageData[i] === 0) transparentPixels++;
         }
         const totalSampled = imageData.length / 64;
-        if (transparentPixels / totalSampled > 0.45) {
+        if (transparentPixels / totalSampled > 0.55) {
           ticketRevealed = true;
+          if (navigator.vibrate) {
+            navigator.vibrate([40, 30, 80]); // Vibración de celebración al descubrirlo
+          }
           canvas.style.opacity = '0';
           setTimeout(() => canvas.style.display = 'none', 600);
           document.getElementById('scratchHint').innerText = '🎉 ¡Regalo descubierto!';
