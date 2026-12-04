@@ -7,15 +7,16 @@
 
   <!-- EDITAR AQUÍ: Cambia TU-USUARIO y TU-REPO por los tuyos -->
   <meta property="og:title" content="Tienes una sorpresa de cumpleaños 🎁" />
-  <meta property="og:description" content="Pulsa aquí para abrir tu regalo..." />
+  <meta property="og:description" content="Pulsa para romper el sello y abrir tu regalo..." />
   <meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPO/foto.jpeg" />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cinzel:wght@700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
   <style>
     :root {
@@ -24,6 +25,9 @@
       --gold: #c59b27;
       --gold-light: #f3e5ab;
       --gold-dark: #9e7814;
+      --wax-red: #9e1b24;
+      --wax-dark: #6b0f16;
+      --wax-light: #c92a35;
       --text-main: #2c2523;
       --text-muted: #6e625f;
     }
@@ -56,7 +60,7 @@
       top: 16px;
       right: 16px;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid rgba(197, 155, 39, 0.35);
       color: var(--text-main);
       padding: 8px 14px;
@@ -70,28 +74,46 @@
       gap: 6px;
     }
 
+    /* 1. PORTADA ESTILO SOBRE CON SELLO DE LACRE ROJO */
     .cover-card {
-      background: var(--card-bg);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #fffdf9 0%, #f7efe8 100%);
       border-radius: 24px;
-      padding: 40px 28px;
+      padding: 42px 28px 38px;
       text-align: center;
-      box-shadow: 0 20px 40px rgba(44, 37, 35, 0.08);
-      border: 1px solid rgba(197, 155, 39, 0.2);
+      box-shadow: 0 22px 45px rgba(44, 37, 35, 0.12);
+      border: 1px solid rgba(197, 155, 39, 0.3);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
-    .gift-icon {
-      font-size: 64px;
-      margin-bottom: 16px;
-      display: inline-block;
-      animation: float 3s ease-in-out infinite;
+    /* Solapa decorativa superior del sobre */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 115px;
+      background: linear-gradient(180deg, rgba(235, 223, 213, 0.55) 0%, rgba(255, 255, 255, 0) 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 85%);
+      border-bottom: 1px solid rgba(197, 155, 39, 0.15);
+      pointer-events: none;
     }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+    .envelope-to {
+      position: relative;
+      z-index: 2;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
     }
 
     h1 {
+      position: relative;
+      z-index: 2;
       font-family: 'Playfair Display', serif;
       font-size: 2rem;
       line-height: 1.2;
@@ -99,30 +121,90 @@
     }
 
     .subtitle {
+      position: relative;
+      z-index: 2;
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 0.96rem;
       line-height: 1.5;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
-    .btn-open {
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: white;
+    /* SELLO DE LACRE ROJO */
+    .wax-seal-wrapper {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wax-seal {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
       border: none;
-      padding: 16px 32px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      border-radius: 50px;
       cursor: pointer;
-      box-shadow: 0 10px 20px rgba(197, 155, 39, 0.3);
-      transition: transform 0.2s ease;
-      width: 100%;
+      position: relative;
+      background: radial-gradient(circle at 32% 30%, var(--wax-light) 0%, var(--wax-red) 55%, var(--wax-dark) 100%);
+      box-shadow:
+        0 10px 22px rgba(107, 15, 22, 0.4),
+        inset 0 3px 6px rgba(255, 255, 255, 0.35),
+        inset 0 -4px 8px rgba(45, 4, 8, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+      animation: sealPulse 2.8s infinite ease-in-out;
     }
 
-    .btn-open:active {
-      transform: scale(0.97);
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
     }
 
+    /* Reborde interior grabado del sello */
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border-radius: 50%;
+      border: 2px solid rgba(243, 229, 171, 0.55);
+      box-shadow: inset 0 2px 4px rgba(45, 4, 8, 0.5), 0 1px 2px rgba(255, 255, 255, 0.25);
+    }
+
+    .wax-initial {
+      font-family: 'Cinzel', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #f3e5ab;
+      text-shadow: 0 2px 3px rgba(45, 4, 8, 0.75);
+      user-select: none;
+    }
+
+    .wax-seal:active {
+      transform: scale(0.92);
+    }
+
+    /* Animación al romper el sello */
+    .wax-seal.broken {
+      animation: breakSeal 0.55s forwards ease-out;
+    }
+
+    @keyframes breakSeal {
+      0% { transform: scale(1) rotate(0deg); opacity: 1; }
+      40% { transform: scale(1.18) rotate(-8deg); opacity: 0.9; }
+      100% { transform: scale(1.45) rotate(12deg); opacity: 0; }
+    }
+
+    .seal-hint {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--wax-red);
+      letter-spacing: 0.02em;
+    }
+
+    /* 2. PANTALLA DEL REGALO */
     .gift-reveal {
       display: none;
       background: var(--card-bg);
@@ -149,41 +231,74 @@
       padding: 6px 14px;
       border-radius: 20px;
       border: 1px solid rgba(197, 155, 39, 0.3);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .gift-title {
       font-family: 'Playfair Display', serif;
       font-size: 1.75rem;
       line-height: 1.25;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
+    .life-counter {
+      display: inline-block;
+      background: #f9f5f2;
+      border: 1px solid #eadfd9;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .life-counter span {
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    /* TEXTO CON EFECTO MÁQUINA DE ESCRIBIR */
     .message-text {
       color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
+      font-size: 0.96rem;
+      line-height: 1.65;
       margin-bottom: 22px;
+      min-height: 76px; /* Reserva altura para que no pegue saltos al escribirse */
     }
 
-    /* ANIMACIÓN DE DESTELLO / REFLEJO DE LUZ */
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background-color: var(--gold-dark);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blinkCursor 0.75s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
     @keyframes shimmerSweep {
       0% { transform: translateX(-140%) skewX(-22deg); }
       35%, 100% { transform: translateX(240%) skewX(-22deg); }
     }
 
-    /* FOTO POLAROID CON DESTELLO SUTIL */
+    /* CARRUSEL POLAROID */
     .polaroid {
       position: relative;
       overflow: hidden;
       background: #fff;
-      padding: 12px 12px 18px 12px;
-      border-radius: 8px;
+      padding: 12px 12px 14px 12px;
+      border-radius: 10px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
       border: 1px solid #eee6e2;
-      transform: rotate(-1.5deg);
+      transform: rotate(-1.2deg);
       margin: 0 auto 26px auto;
-      max-width: 310px;
+      max-width: 315px;
       text-align: center;
     }
 
@@ -197,20 +312,38 @@
       background: linear-gradient(
         to right,
         rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.45) 50%,
+        rgba(255, 255, 255, 0.4) 50%,
         rgba(255, 255, 255, 0) 100%
       );
       pointer-events: none;
       animation: shimmerSweep 5.5s infinite ease-in-out;
     }
 
-    .polaroid img {
+    .polaroid-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .polaroid-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .polaroid-slide {
+      flex: 0 0 100%;
       width: 100%;
-      height: auto;
+      scroll-snap-align: center;
+    }
+
+    .polaroid-slide img {
+      width: 100%;
+      height: 250px;
       border-radius: 4px;
       display: block;
       object-fit: cover;
-      max-height: 280px;
     }
 
     .polaroid-caption {
@@ -218,8 +351,44 @@
       font-size: 1.45rem;
       color: var(--text-main);
       margin-top: 10px;
+      min-height: 32px;
     }
 
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #dfd5cf;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      background: var(--gold);
+      width: 16px;
+      border-radius: 4px;
+    }
+
+    .swipe-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ZONA DEL VALE */
     .scratch-instruction {
       text-align: center;
       font-size: 0.85rem;
@@ -228,25 +397,28 @@
       margin-bottom: 8px;
     }
 
+    .voucher-card-export {
+      border-radius: 18px;
+      background: #fffdf7;
+      border: 1px solid rgba(197, 155, 39, 0.35);
+      box-shadow: 0 8px 22px rgba(197, 155, 39, 0.14);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
     .scratch-wrapper {
       position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 22px;
-      box-shadow: 0 6px 18px rgba(197, 155, 39, 0.15);
       user-select: none;
       -webkit-user-select: none;
     }
 
-    /* TICKET DORADO CON BRILLO METÁLICO */
     .golden-ticket {
       position: relative;
       overflow: hidden;
       background: linear-gradient(135deg, #fffdf7 0%, #fbf3db 100%);
-      border: 2px dashed var(--gold);
-      border-radius: 16px;
+      border-bottom: 2px dashed var(--gold);
       padding: 22px 18px;
-      min-height: 155px;
+      min-height: 150px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -275,7 +447,7 @@
       gap: 8px;
       font-family: 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       color: var(--gold-dark);
       margin-bottom: 8px;
     }
@@ -295,33 +467,224 @@
       cursor: grab;
       touch-action: none;
       transition: opacity 0.6s ease;
+      z-index: 5;
     }
 
-    .shipping-status {
-      background: #f8f6f5;
-      border-radius: 14px;
-      padding: 16px;
+    /* PASAPORTE DE VALIDEZ OFICIAL */
+    .passport-box {
+      padding: 16px 18px;
+      background: #ffffff;
+      font-size: 0.83rem;
+    }
+
+    .passport-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .passport-row {
+      display: flex;
+      justify-content: space-between;
       gap: 12px;
-      align-items: flex-start;
-      margin-bottom: 22px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f4efec;
     }
 
-    .status-icon {
-      font-size: 24px;
-      line-height: 1;
+    .passport-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
     }
 
-    .status-info h3 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .status-info p {
-      font-size: 0.85rem;
+    .passport-label {
       color: var(--text-muted);
-      line-height: 1.45;
+      flex-shrink: 0;
+    }
+
+    .passport-value {
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: right;
+    }
+
+    .serial-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      background: #fdf8e8;
+      color: var(--gold-dark);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(197, 155, 39, 0.25);
+    }
+
+    /* SOBRES SECRETOS */
+    .envelopes-section {
+      margin-bottom: 24px;
+      display: none;
+    }
+
+    .envelopes-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      text-align: center;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .envelopes-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .env-btn {
+      background: #fdf8e8;
+      border: 1px solid rgba(197, 155, 39, 0.4);
+      color: var(--gold-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .env-btn.active {
+      background: var(--gold);
+      color: #ffffff;
+      border-color: var(--gold);
+    }
+
+    .env-note-card {
+      display: none;
+      margin-top: 12px;
+      background: #fffdf9;
+      border: 1px solid #eadfd9;
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      animation: fadeNote 0.3s ease;
+    }
+
+    @keyframes fadeNote {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .env-note-author {
+      display: block;
+      margin-top: 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      color: var(--gold-dark);
+      text-align: right;
+    }
+
+    /* BARRA DE PROGRESO DEL ENVÍO */
+    .tracker-box {
+      background: #f8f6f5;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 22px;
+      border: 1px solid #ede7e4;
+    }
+
+    .tracker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .tracker-header h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .tracker-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #fff3cd;
+      color: #856404;
+      padding: 3px 9px;
+      border-radius: 12px;
+    }
+
+    .tracker-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+
+    .step-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step.done .step-icon {
+      background: #e6f4ea;
+      color: #1e7e34;
+    }
+
+    .step.active .step-icon {
+      background: var(--gold);
+      color: white;
+      box-shadow: 0 0 0 4px rgba(197, 155, 39, 0.2);
+      animation: pulseStep 2s infinite;
+    }
+
+    @keyframes pulseStep {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.25); }
+      50% { box-shadow: 0 0 0 7px rgba(197, 155, 39, 0.05); }
+    }
+
+    .step.pending .step-icon {
+      background: #e9e4e1;
+      color: #9b908c;
+    }
+
+    .step-text strong {
+      display: block;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .step.pending .step-text strong {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .step-text span {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      line-height: 1.35;
+      display: block;
     }
 
     .signature {
@@ -329,20 +692,38 @@
       font-family: 'Playfair Display', serif;
       font-style: italic;
       font-size: 1.15rem;
-      padding-top: 10px;
+      padding-top: 12px;
       border-top: 1px solid #f0ebe8;
     }
 
-    .btn-confetti-again {
-      background: transparent;
-      border: 1px solid #e2d9d5;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      padding: 8px 16px;
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      border: 1px solid #dfd5cf;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 16px;
       border-radius: 20px;
-      margin: 14px auto 0;
-      display: block;
       cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.96);
+    }
+
+    .btn-save {
+      background: #fdf8e8;
+      border-color: rgba(197, 155, 39, 0.45);
+      color: var(--gold-dark);
     }
   </style>
 </head>
@@ -357,92 +738,203 @@
   </button>
 
   <div class="container">
-    <!-- 1. PORTADA -->
+    <!-- 1. PORTADA CON SELLO DE LACRE ROJO -->
     <div class="cover-card" id="cover">
-      <div class="gift-icon">🎁</div>
-      <!-- EDITAR AQUÍ -->
+      <div class="envelope-flap"></div>
+      <div class="envelope-to">Para: María de los Reyes</div>
       <h1>¡Feliz Cumpleaños, Mamá!</h1>
       <p class="subtitle">
-        Sube un poquito el volumen del móvil y pulsa el botón para descubrir tu sorpresa.
+        Sube un poquito el volumen del móvil y toca el sello de lacre para abrir tu carta sorpresa.
       </p>
-      <button class="btn-open" onclick="openGift()">Abrir mi regalo ✨</button>
+
+      <div class="wax-seal-wrapper">
+        <button class="wax-seal" id="waxSealBtn" onclick="breakSealAndOpen()" aria-label="Romper sello y abrir regalo">
+          <span class="wax-initial">R</span>
+        </button>
+        <span class="seal-hint">👆 Toca el sello para abrir</span>
+      </div>
     </div>
 
     <!-- 2. CONTENIDO DEL REGALO -->
     <div class="gift-reveal" id="reveal">
       <span class="badge">Sorpresa de Cumpleaños</span>
       
-      <!-- EDITAR AQUÍ -->
       <h2 class="gift-title">¡Por muchos años más juntos!</h2>
+
+      <!-- CONTADOR -->
+      <div class="life-counter" id="lifeCounter"></div>
       
-      <p class="message-text">
-        Queríamos regalarte algo tan especial y único como tú. ¡Rasca la tarjeta dorada de abajo con el dedo para ver qué es!
-      </p>
+      <!-- TEXTO CON EFECTO MÁQUINA DE ESCRIBIR -->
+      <p class="message-text" id="typewriterText"></p>
 
-      <!-- FOTO POLAROID ÚNICA -->
+      <!-- CARRUSEL POLAROID -->
       <div class="polaroid">
-        <img src="foto.jpeg" alt="Foto de cumpleaños">
-        <!-- EDITAR AQUÍ -->
-        <div class="polaroid-caption">¡Te queremos muchísimo! ❤️</div>
-      </div>
-
-      <!-- RASCA Y GANA -->
-      <div class="scratch-instruction" id="scratchHint">👇 Rasca aquí con el dedo 👇</div>
-      <div class="scratch-wrapper" id="scratchWrapper">
-        <div class="golden-ticket">
-          <div class="ticket-header">
-            <span>💎</span>
-            <!-- EDITAR AQUÍ -->
-            <span>Diseña tu propia joya</span>
+        <div class="polaroid-track" id="polaroidTrack">
+          <div class="polaroid-slide">
+            <img src="foto.jpeg" alt="Recuerdo 1">
+            <div class="polaroid-caption">¡Te queremos muchísimo! ❤️</div>
           </div>
-          <p class="ticket-desc">
-            Válido por una experiencia completa de joyería a medida: tú eliges el diseño, el material y cada acabado para crear una pieza única.
-          </p>
+          <div class="polaroid-slide">
+            <img src="foto2.jpeg" alt="Recuerdo 2">
+            <div class="polaroid-caption">Por mil aventuras más juntos ✨</div>
+          </div>
+          <div class="polaroid-slide">
+            <img src="foto3.jpeg" alt="Recuerdo 3">
+            <div class="polaroid-caption">La mejor madre del mundo 🥂</div>
+          </div>
         </div>
-        <canvas id="scratchCanvas"></canvas>
+
+        <div class="carousel-controls">
+          <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+        <div class="swipe-hint">← Desliza la foto para ver más →</div>
       </div>
 
-      <!-- AVISO DEL RETRASO -->
-      <div class="shipping-status">
-        <div class="status-icon">🚚</div>
-        <div class="status-info">
-          <h3>Estado del paquete: ¡En camino!</h3>
-          <!-- EDITAR AQUÍ -->
-          <p>
-            Los maestros joyeros van con un pelín de retraso y el paquete físico con tu código llegará en unos días. ¡En cuanto aterrice en casa es todo tuyo!
-          </p>
+      <!-- RASCA Y GANA + PASAPORTE OFICIAL -->
+      <div class="scratch-instruction" id="scratchHint">👇 Rasca aquí con el dedo 👇</div>
+      
+      <div class="voucher-card-export" id="voucherExport">
+        <div class="scratch-wrapper" id="scratchWrapper">
+          <div class="golden-ticket">
+            <div class="ticket-header">
+              <span>💎</span>
+              <span>Diseña tu propia joya</span>
+            </div>
+            <p class="ticket-desc">
+              Válido por una experiencia completa de joyería a medida: tú eliges el diseño, el material y cada acabado para crear una pieza única.
+            </p>
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+
+        <!-- PASAPORTE DE VALIDEZ -->
+        <div class="passport-box">
+          <div class="passport-title">
+            <span>📜 Certificado de Validez Oficial</span>
+            <span>✦</span>
+          </div>
+          <div class="passport-row">
+            <span class="passport-label">Titular:</span>
+            <span class="passport-value">María de los Reyes Picapiedra Villa</span>
+          </div>
+          <div class="passport-row">
+            <span class="passport-label">N.º de Serie:</span>
+            <span class="passport-value"><span class="serial-code">EDICIÓN-ÚNICA-REYES-2026</span></span>
+          </div>
+          <div class="passport-row">
+            <span class="passport-label">Caducidad:</span>
+            <span class="passport-value">Nunca (sin prisa, hasta dar con la joya perfecta)</span>
+          </div>
         </div>
       </div>
 
-      <!-- EDITAR AQUÍ -->
+      <!-- SOBRES SECRETOS -->
+      <div class="envelopes-section" id="envelopesSection">
+        <h3 class="envelopes-title">💌 Mensajes secretos para ti</h3>
+        <div class="envelopes-buttons" id="envelopesButtons"></div>
+        <div class="env-note-card" id="envNoteCard">
+          <div id="envNoteText"></div>
+          <span class="env-note-author" id="envNoteAuthor"></span>
+        </div>
+      </div>
+
+      <!-- BARRA DE PROGRESO DEL ENVÍO -->
+      <div class="tracker-box">
+        <div class="tracker-header">
+          <h3>📦 Estado de tu paquete</h3>
+          <span class="tracker-badge">En tránsito</span>
+        </div>
+        <div class="tracker-steps">
+          <div class="step done">
+            <div class="step-icon">✓</div>
+            <div class="step-text">
+              <strong>Idea brillante elegida</strong>
+              <span>Buscando un regalo a la altura de la mejor madre.</span>
+            </div>
+          </div>
+          <div class="step done">
+            <div class="step-icon">✓</div>
+            <div class="step-text">
+              <strong>Pedido confirmado en el taller</strong>
+              <span>Reservada tu experiencia de diseño personalizado.</span>
+            </div>
+          </div>
+          <div class="step active">
+            <div class="step-icon">🚚</div>
+            <div class="step-text">
+              <strong>Mensajero camino a casa (en curso)</strong>
+              <span>Los joyeros van con un pelín de retraso, pero el paquete con tu código llega en unos días.</span>
+            </div>
+          </div>
+          <div class="step pending">
+            <div class="step-icon">💎</div>
+            <div class="step-text">
+              <strong>¡A diseñar tu joya!</strong>
+              <span>En cuanto aterrice en casa, es todo tuyo.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="signature">
         Con todo nuestro cariño, tus hijos ❤️
       </div>
 
-      <button class="btn-confetti-again" onclick="launchConfetti()">🎉 ¡Más confeti!</button>
+      <div class="action-buttons">
+        <button class="btn-secondary btn-save" id="saveBtn" onclick="saveVoucher()">📸 Guardar mi vale</button>
+        <button class="btn-secondary" onclick="launchConfetti()">🎉 ¡Más confeti!</button>
+      </div>
     </div>
   </div>
 
   <script>
+    // =========================================================================
+    // 1. EDITAR AQUÍ: FECHA DE NACIMIENTO DE TU MADRE (Formato: "AAAA-MM-DD")
+    // =========================================================================
+    const FECHA_NACIMIENTO = "1972-12-04";
+
+    // =========================================================================
+    // 2. EDITAR AQUÍ: TEXTO DE LA CARTA (Se escribirá con efecto máquina de escribir)
+    // =========================================================================
+    const MENSAJE_CARTA = "Queríamos regalarte algo tan especial y único como tú. ¡Rasca la tarjeta dorada de abajo con el dedo para descubrir qué es!";
+
+    // =========================================================================
+    // 3. EDITAR AQUÍ: LOS 3 SOBRES SECRETOS
+    // Si dejas "mensaje: ''" vacío, ese sobre NO aparecerá en la web.
+    // =========================================================================
+    const SOBRES = [
+      {
+        nombre: "Jaime",
+        mensaje: "Muchas felicidades mamá, gracias por estar siempre ahí para todo. ¡Te quiero muchísimo!"
+      },
+      {
+        nombre: "Sobre 2",
+        mensaje: ""
+      },
+      {
+        nombre: "Sobre 3",
+        mensaje: ""
+      }
+    ];
+
     const music = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicToggle');
     let isPlaying = false;
     let ticketRevealed = false;
+    let sealOpening = false;
 
-    function launchConfetti() {
-      confetti({
-        particleCount: 85,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#c59b27', '#f3e5ab', '#e8a598', '#ffffff']
-      });
-    }
+    function breakSealAndOpen() {
+      if (sealOpening) return;
+      sealOpening = true;
 
-    function openGift() {
-      document.getElementById('cover').style.display = 'none';
-      document.getElementById('reveal').style.display = 'block';
-      musicBtn.style.display = 'flex';
+      const sealBtn = document.getElementById('waxSealBtn');
+      const cover = document.getElementById('cover');
 
+      if (navigator.vibrate) {
+        navigator.vibrate([30, 40, 50]);
+      }
+
+      // Arrancamos la música justo en el gesto del clic para evitar bloqueos del navegador
       music.volume = 0.7;
       music.play().then(() => {
         isPlaying = true;
@@ -452,8 +944,114 @@
         musicBtn.innerHTML = '🔇 Poner música';
       });
 
-      launchConfetti();
-      initScratchCard();
+      sealBtn.classList.add('broken');
+
+      setTimeout(() => {
+        cover.style.opacity = '0';
+        cover.style.transform = 'scale(0.96)';
+      }, 250);
+
+      setTimeout(() => {
+        cover.style.display = 'none';
+        document.getElementById('reveal').style.display = 'block';
+        musicBtn.style.display = 'flex';
+
+        initCounter();
+        initEnvelopes();
+        launchConfetti();
+        initCarousel();
+        initScratchCard();
+        startTypewriter();
+      }, 550);
+    }
+
+    function startTypewriter() {
+      const target = document.getElementById('typewriterText');
+      target.innerHTML = '<span class="typing-cursor"></span>';
+      let index = 0;
+
+      function typeNextChar() {
+        if (index < MENSAJE_CARTA.length) {
+          const currentText = MENSAJE_CARTA.slice(0, index + 1);
+          target.innerHTML = currentText + '<span class="typing-cursor"></span>';
+          index++;
+          setTimeout(typeNextChar, 32);
+        } else {
+          // Quitamos el cursor un par de segundos después de acabar
+          setTimeout(() => {
+            target.innerText = MENSAJE_CARTA;
+          }, 1800);
+        }
+      }
+
+      typeNextChar();
+    }
+
+    function initCounter() {
+      const counterEl = document.getElementById('lifeCounter');
+      if (!FECHA_NACIMIENTO) {
+        counterEl.style.display = 'none';
+        return;
+      }
+      const birth = new Date(FECHA_NACIMIENTO);
+      const today = new Date();
+      let years = today.getFullYear() - birth.getFullYear();
+      const m = today.getMonth() - birth.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+        years--;
+      }
+      const diffDays = Math.floor((today - birth) / (1000 * 60 * 60 * 24));
+      counterEl.innerHTML = `✨ Celebrando tus <span>${years} años</span> (${diffDays.toLocaleString('es-ES')} días de magia) ✨`;
+    }
+
+    function initEnvelopes() {
+      const section = document.getElementById('envelopesSection');
+      const btnsContainer = document.getElementById('envelopesButtons');
+      const noteCard = document.getElementById('envNoteCard');
+      const noteText = document.getElementById('envNoteText');
+      const noteAuthor = document.getElementById('envNoteAuthor');
+
+      const sobresActivos = SOBRES.filter(s => s.mensaje && s.mensaje.trim() !== "");
+
+      if (sobresActivos.length === 0) {
+        section.style.display = 'none';
+        return;
+      }
+
+      section.style.display = 'block';
+      btnsContainer.innerHTML = '';
+
+      sobresActivos.forEach((sobre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'env-btn';
+        btn.innerText = `✉️ Nota de ${sobre.nombre}`;
+
+        btn.onclick = () => {
+          const wasActive = btn.classList.contains('active');
+          btnsContainer.querySelectorAll('.env-btn').forEach(b => b.classList.remove('active'));
+
+          if (wasActive) {
+            noteCard.style.display = 'none';
+          } else {
+            btn.classList.add('active');
+            noteText.innerText = `"${sobre.mensaje}"`;
+            noteAuthor.innerText = `— ${sobre.nombre} ❤️`;
+            noteCard.style.display = 'block';
+          }
+        };
+
+        btnsContainer.appendChild(btn);
+      });
+    }
+
+    function launchConfetti() {
+      confetti({
+        particleCount: 85,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#c59b27', '#f3e5ab', '#e8a598', '#ffffff']
+      });
     }
 
     function toggleMusic() {
@@ -466,6 +1064,30 @@
         musicBtn.innerHTML = '🔊 Pausar música';
         isPlaying = true;
       }
+    }
+
+    function initCarousel() {
+      const track = document.getElementById('polaroidTrack');
+      const dotsContainer = document.getElementById('carouselDots');
+      const slides = track.querySelectorAll('.polaroid-slide');
+
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('div');
+        dot.className = idx === 0 ? 'dot active' : 'dot';
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = dotsContainer.querySelectorAll('.dot');
+
+      track.addEventListener('scroll', () => {
+        const slideWidth = track.offsetWidth;
+        if (slideWidth === 0) return;
+        const activeIndex = Math.round(track.scrollLeft / slideWidth);
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === activeIndex);
+        });
+      });
     }
 
     function initScratchCard() {
@@ -486,7 +1108,7 @@
       ctx.fillRect(0, 0, width, height);
 
       ctx.fillStyle = '#5c4305';
-      ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
+      ctx.font = 'bold 17px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('✨ RASCA AQUÍ PARA VER TU REGALO ✨', width / 2, height / 2);
@@ -507,7 +1129,6 @@
         if (!isDrawing) return;
         e.preventDefault();
 
-        // Micro-vibración háptica al rascar (en móviles compatibles)
         if (navigator.vibrate) {
           navigator.vibrate(12);
         }
@@ -528,10 +1149,10 @@
           if (imageData[i] === 0) transparentPixels++;
         }
         const totalSampled = imageData.length / 64;
-        if (transparentPixels / totalSampled > 0.55) {
+        if (transparentPixels / totalSampled > 0.45) {
           ticketRevealed = true;
           if (navigator.vibrate) {
-            navigator.vibrate([40, 30, 80]); // Vibración de celebración al descubrirlo
+            navigator.vibrate([40, 30, 80]);
           }
           canvas.style.opacity = '0';
           setTimeout(() => canvas.style.display = 'none', 600);
@@ -547,6 +1168,37 @@
       canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
       canvas.addEventListener('touchmove', scratch, { passive: false });
       window.addEventListener('touchend', () => { isDrawing = false; });
+    }
+
+    function saveVoucher() {
+      const saveBtn = document.getElementById('saveBtn');
+      const voucher = document.getElementById('voucherExport');
+      const canvas = document.getElementById('scratchCanvas');
+
+      if (canvas.style.display !== 'none') {
+        ticketRevealed = true;
+        canvas.style.display = 'none';
+        document.getElementById('scratchHint').innerText = '🎉 ¡Regalo descubierto!';
+      }
+
+      saveBtn.innerText = '⏳ Generando imagen...';
+
+      html2canvas(voucher, {
+        scale: 2,
+        backgroundColor: '#fffdf7',
+        useCORS: true
+      }).then(renderedCanvas => {
+        const link = document.createElement('a');
+        link.download = 'Vale-Joya-Reyes-2026.png';
+        link.href = renderedCanvas.toDataURL('image/png');
+        link.click();
+        saveBtn.innerText = '✅ ¡Vale guardado!';
+        setTimeout(() => {
+          saveBtn.innerText = '📸 Guardar mi vale';
+        }, 3000);
+      }).catch(() => {
+        saveBtn.innerText = '📸 Haz captura de pantalla';
+      });
     }
   </script>
 
